@@ -319,8 +319,20 @@
 
     .special-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+    }
+
+    @media (max-width: 440px) {
+      .special-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .btn-nosmoking {
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #1e293b;
     }
 
     .special-btn {
@@ -724,6 +736,10 @@
           <span class="icon">⚠️</span>
           <span class="title">Attention</span>
         </button>
+        <button class="special-btn btn-nosmoking" type="button" onclick="triggerAnnouncement('nosmoking')">
+          <span class="icon">🚭</span>
+          <span class="title">Bebas Rokok</span>
+        </button>
         <button class="special-btn btn-birthday" type="button" onclick="triggerBirthday()">
           <span class="icon">🎂</span>
           <span class="title">Birthday</span>
@@ -843,6 +859,10 @@
       attention: {
         title: "ATTENTION PELANGGAN",
         text: "Mohon perhatian untuk pelanggan setia Mie Gacoan, untuk tidak membawa makanan dan minuman dari luar."
+      },
+      nosmoking: {
+        title: "AREA BEBAS ASAP ROKOK",
+        text: "Mohon maaf, demi kenyamanan bersama, area indoor dalam ruangan adalah Area Bebas Asap Rokok dan Vape."
       }
     };
 
@@ -1245,7 +1265,7 @@
         } else {
           speakAnnouncement(phrase, callId, finishAndNext);
         }
-      } else if (item.type === "himbauan" || item.type === "attention") {
+      } else if (ANNOUNCEMENTS[item.type]) {
         const ann = ANNOUNCEMENTS[item.type];
         lastAction = { type: item.type };
 
@@ -1398,7 +1418,7 @@
       if (!lastAction) return;
       if (lastAction.type === "table") {
         callTable(lastAction.num, lastAction.name, true);
-      } else if (lastAction.type === "himbauan" || lastAction.type === "attention") {
+      } else if (ANNOUNCEMENTS[lastAction.type]) {
         triggerAnnouncement(lastAction.type);
       } else if (lastAction.type === "birthday") {
         triggerBirthday();
